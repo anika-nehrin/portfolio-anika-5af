@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Anika Nehrin — Portfolio | CSE | IIUC</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,300;1,9..144,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<style>
+
+:root {
+ --bg: #f6fbf7;
+  --cream: #edf6ef;
+  --card: #ffffff;
+
+  --primary: #1f7a4d;
+  --primary-light: #2d9b63;
+  --primary-pale: #e6f5ec;
+
+  --text: #102117;
+  --muted: #5f7367;
+
+  --border: rgba(31,122,77,.13);
+
+  --shadow: 0 4px 24px rgba(16,33,23,.07);
+  --hover-shadow: 0 16px 48px rgba(31,122,77,.16);
+
+  --radius: 28px;
+}
+
+*, *::before, *::after {
+  margin: 0; padding: 0; box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 20px; }
+
+/* ── SUBTLE NOISE TEXTURE OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── NAVBAR ── */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 999;
+  padding: 0 72px;
+  height: 70px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(246,251,247,.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(31,122,77,.08);
+  transition: background .3s;
+}
+
+nav.scrolled {
+  background: rgba(246,251,247,.97);
+  box-shadow: 0 4px 24px rgba(26,18,8,.07);
+}
+
+.logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.7rem;
+  letter-spacing: -0.5px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.logo em {
+  color: var(--primary);
+  font-style: italic;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--muted);
+  font-weight: 500;
+  font-size: .92rem;
+  letter-spacing: .3px;
+  transition: color .25s;
+  position: relative;
+}
+
+.nav-links a:not(.btn-nav):not(.btn-hire)::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: -3px;
+  width: 0; height: 2px;
+  background: var(--primary);
+  border-radius: 2px;
+  transition: width .3s;
+}
+
+.nav-links a:not(.btn-nav):not(.btn-hire):hover { color: var(--primary); }
+.nav-links a:not(.btn-nav):not(.btn-hire):hover::after { width: 100%; }
+
+.btn-nav {
+  background: transparent;
+  border: 1.5px solid rgba(200,69,26,.3);
+  color: var(--primary) !important;
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: .88rem;
+  transition: all .25s;
+}
+.btn-nav:hover {
+  background: var(--primary-pale);
+  border-color: var(--primary);
+}
+
+.btn-hire {
+  background: var(--primary) !important;
+  color: white !important;
+  padding: 9px 22px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: .88rem;
+  box-shadow: 0 6px 20px rgba(200,69,26,.28);
+  transition: all .3s;
+}
+.btn-hire:hover {
+  background: var(--primary-light) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(200,69,26,.35);
+}
+
+/* ── HERO ── */
+#home {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 52px 1fr auto;
+  align-items: center;
+  gap: 60px;
+  padding: 140px 80px 90px 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-side-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  position: relative;
+  z-index: 2;
+}
+.hero-side-text span {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+  font-family: 'DM Serif Display', serif;
+  font-size: 5.5rem;
+  font-weight: 700;
+  letter-spacing: 22px;
+  color: rgba(200,69,26,.09);
+  user-select: none;
+  line-height: 1;
+}
+
+/* decorative background arcs */
+#home::before {
+  content: '';
+  position: absolute;
+  right: -120px; top: -120px;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  border: 80px solid rgba(200,69,26,.05);
+  animation: pulse-ring 6s ease-in-out infinite;
+}
+
+#home::after {
+  content: '';
+  position: absolute;
+  right: -60px; top: -60px;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  border: 50px solid rgba(200,69,26,.07);
+  animation: pulse-ring 6s ease-in-out infinite .8s;
+}
+
+@keyframes pulse-ring {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.04); opacity: .6; }
+}
+
+.hero-text {
+  position: relative;
+  z-index: 2;
+  max-width: 580px;
+}
+
+.greeting {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 50px;
+  background: var(--primary-pale);
+  color: var(--primary);
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+  animation: fadeSlideDown .7s cubic-bezier(.2,.8,.2,1) .1s both;
+}
+
+.greeting .dot {
+  width: 7px; height: 7px;
+  background: var(--primary);
+  border-radius: 50%;
+  animation: blink 1.4s ease-in-out infinite;
+}
+
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+.hero-text h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 5.2rem;
+  line-height: .95;
+  letter-spacing: -3px;
+  margin-bottom: 0;
+  animation: fadeSlideUp .8s cubic-bezier(.2,.8,.2,1) .25s both;
+}
+
+.hero-text h1 .name-first { display: block; color: var(--text); }
+.hero-text h1 .name-last {
+  display: block;
+  color: var(--primary);
+  font-style: italic;
+}
+
+.hero-tagline {
+  font-size: 1rem;
+  color: var(--muted);
+  font-weight: 500;
+  margin-top: 14px;
+  letter-spacing: .3px;
+  animation: fadeSlideUp .8s cubic-bezier(.2,.8,.2,1) .38s both;
+}
+
+.hero-divider {
+  width: 56px; height: 3px;
+  background: var(--primary);
+  border-radius: 3px;
+  margin: 28px 0;
+  animation: expandWidth .8s cubic-bezier(.2,.8,.2,1) .5s both;
+}
+
+@keyframes expandWidth { from{width:0} to{width:56px} }
+
+.hero-bio {
+  line-height: 1.85;
+  color: #6a5f56;
+  font-size: 1.02rem;
+  margin-bottom: 42px;
+  animation: fadeSlideUp .8s cubic-bezier(.2,.8,.2,1) .55s both;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  animation: fadeSlideUp .8s cubic-bezier(.2,.8,.2,1) .68s both;
+}
+
+.btn-primary, .btn-outline {
+  text-decoration: none;
+  padding: 14px 28px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: .95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  transition: all .32s cubic-bezier(.2,.8,.2,1);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 10px 28px rgba(200,69,26,.3);
+}
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,.15), transparent);
+  opacity: 0;
+  transition: opacity .3s;
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(200,69,26,.38); }
+.btn-primary:hover::before { opacity: 1; }
+
+.btn-outline {
+  border: 2px solid rgba(200,69,26,.22);
+  color: var(--primary);
+  background: white;
+}
+.btn-outline:hover {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+  transform: translateY(-3px);
+}
+
+/* HERO VISUAL — single main PNG + wave overlay behind */
+.hero-visual {
+  position: relative;
+  z-index: 2;
+  width: 420px;
+  height: 520px;
+  animation: fadeSlideUp .9s cubic-bezier(.2,.8,.2,1) .3s both;
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+/* Wave/overlay background image — fills the area, behind the person */
+.hero-overlay-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+.hero-overlay-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: .55;
+  filter: saturate(1.1) brightness(1.05);
+}
+/* soft fade at bottom so person blends in */
+.hero-overlay-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(250,248,245,0) 0%,
+    rgba(250,248,245,0) 50%,
+    rgba(250,248,245,.85) 100%
+  );
+}
+
+/* subtle peach glow ring behind everything */
+.hero-visual::before {
+  content: '';
+  position: absolute;
+  right: -40px; top: 30px;
+  width: 380px; height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #b9ebcb 0%, #8fd6ab 45%, transparent 72%);
+  animation: pulse-blob 5s ease-in-out infinite;
+}
+
+@keyframes pulse-blob {
+  0%,100% { transform: scale(1); opacity: .9; }
+  50%      { transform: scale(1.04); opacity: .7; }
+}
+
+/* Main person PNG — no background, sits on top */
+.hero-img-main {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: float-main 5s ease-in-out infinite .5s;
+}
+.hero-img-main img {
+  width: 88%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 24px 40px rgba(200,69,26,.22));
+}
+
+@keyframes float-main {
+  0%,100%{ transform: translateY(0); }
+  50%{ transform: translateY(-10px); }
+}
+
+/* ── KEYFRAME HELPERS ── */
+@keyframes fadeSlideUp {
+  from { opacity:0; transform:translateY(28px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes fadeSlideDown {
+  from { opacity:0; transform:translateY(-16px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* ── SCROLL REVEAL ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity .75s cubic-bezier(.2,.8,.2,1), transform .75s cubic-bezier(.2,.8,.2,1);
+}
+.reveal.show { opacity: 1; transform: translateY(0); }
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-28px);
+  transition: opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1);
+}
+.reveal-left.show { opacity:1; transform:translateX(0); }
+
+/* stagger children */
+.stagger > * { opacity:0; transform:translateY(22px); transition: opacity .6s cubic-bezier(.2,.8,.2,1), transform .6s cubic-bezier(.2,.8,.2,1); }
+.stagger.show > *:nth-child(1){ opacity:1;transform:translateY(0);transition-delay:.05s }
+.stagger.show > *:nth-child(2){ opacity:1;transform:translateY(0);transition-delay:.15s }
+.stagger.show > *:nth-child(3){ opacity:1;transform:translateY(0);transition-delay:.25s }
+.stagger.show > *:nth-child(4){ opacity:1;transform:translateY(0);transition-delay:.35s }
+.stagger.show > *:nth-child(5){ opacity:1;transform:translateY(0);transition-delay:.45s }
+.stagger.show > *:nth-child(6){ opacity:1;transform:translateY(0);transition-delay:.55s }
+
+/* ── SECTIONS ── */
+section { padding: 100px 80px; position: relative; }
+section + section { border-top: 1px solid rgba(200,69,26,.07); }
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--primary);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.section-label::before {
+  content: '';
+  display: block;
+  width: 22px; height: 2px;
+  background: var(--primary);
+  border-radius: 2px;
+}
+
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 3.2rem;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  margin-bottom: 16px;
+}
+.section-title em { font-style: italic; color: var(--primary); }
+
+.section-sub {
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 1rem;
+  max-width: 560px;
+  margin-bottom: 56px;
+}
+
+/* ── ABOUT ── */
+#about { background: var(--cream); }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 28px;
+}
+
+.card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 38px;
+  border: 1px solid rgba(200,69,26,.1);
+  box-shadow: var(--shadow);
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s;
+}
+.card:hover { transform: translateY(-6px); box-shadow: var(--hover-shadow); }
+
+.card-icon {
+  width: 48px; height: 48px;
+  border-radius: 14px;
+  background: var(--primary-pale);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  font-size: 1.2rem;
+  margin-bottom: 22px;
+}
+
+.card h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+  letter-spacing: -.5px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+.info-item label {
+  font-size: .72rem;
+  letter-spacing: 1.2px;
+  color: var(--muted);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.info-item p {
+  margin-top: 5px;
+  font-weight: 600;
+  font-size: .95rem;
+}
+
+/* ── EDUCATION ── */
+.edu-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.edu-card {
+  background: white;
+  padding: 30px 36px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(200,69,26,.09);
+  box-shadow: var(--shadow);
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 24px;
+  align-items: start;
+  transition: transform .32s cubic-bezier(.2,.8,.2,1), box-shadow .32s;
+  position: relative;
+  overflow: hidden;
+}
+
+.edu-card::after {
+  content: '';
+  position: absolute;
+  left: 0; top: 0;
+  width: 4px; height: 0;
+  background: var(--primary);
+  border-radius: 0 2px 2px 0;
+  transition: height .4s cubic-bezier(.2,.8,.2,1);
+}
+.edu-card:hover::after { height: 100%; }
+.edu-card:hover { transform: translateX(6px); box-shadow: var(--hover-shadow); }
+
+.edu-year-badge {
+  background: var(--primary-pale);
+  color: var(--primary);
+  border-radius: 14px;
+  padding: 10px;
+  text-align: center;
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.05rem;
+  line-height: 1;
+  font-weight: 700;
+}
+.edu-year-badge span { display: block; font-size: .7rem; font-family: 'DM Sans', sans-serif; font-weight: 700; letter-spacing: .5px; margin-top: 4px; opacity:.7; }
+
+.edu-card h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.25rem;
+  letter-spacing: -.4px;
+  margin-bottom: 6px;
+}
+.edu-card p { color: var(--muted); font-size: .92rem; line-height: 1.7; }
+
+/* ── SKILLS ── */
+#skills { background: var(--cream); }
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.skill-card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 34px;
+  border: 1px solid rgba(200,69,26,.09);
+  box-shadow: var(--shadow);
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s;
+  position: relative;
+  overflow: hidden;
+}
+
+.skill-card::before {
+  content: '';
+  position: absolute;
+  bottom: -30px; right: -30px;
+  width: 100px; height: 100px;
+  border-radius: 50%;
+  background: var(--primary-pale);
+  transition: transform .4s cubic-bezier(.2,.8,.2,1);
+}
+.skill-card:hover::before { transform: scale(3.5); }
+.skill-card:hover { transform: translateY(-8px); box-shadow: var(--hover-shadow); }
+
+.skill-card-icon {
+  width: 52px; height: 52px;
+  border-radius: 16px;
+  background: var(--primary-pale);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  font-size: 1.35rem;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
+  transition: transform .3s;
+}
+.skill-card:hover .skill-card-icon { transform: scale(1.1) rotate(-6deg); }
+
+.skill-card h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.18rem;
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 1;
+  letter-spacing: -.3px;
+}
+.skill-card p {
+  color: var(--muted);
+  font-size: .88rem;
+  line-height: 1.75;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── PROJECTS ── */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.project-card {
+  background: white;
+  border-radius: var(--radius);
+  border: 1px solid rgba(200,69,26,.09);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s;
+  display: flex;
+  flex-direction: column;
+}
+.project-card:hover { transform: translateY(-8px); box-shadow: var(--hover-shadow); }
+
+.project-img {
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.8rem;
+  color: var(--primary);
+  background: linear-gradient(135deg, #fdeee7, #fad9cc);
+  position: relative;
+  overflow: hidden;
+}
+.project-img::before {
+  content: '';
+  position: absolute;
+  top: -30px; right: -30px;
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: rgba(200,69,26,.1);
+}
+.project-img::after {
+  content: '';
+  position: absolute;
+  bottom: -20px; left: -20px;
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: rgba(200,69,26,.07);
+}
+.project-img i { position: relative; z-index: 1; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+.project-card:hover .project-img i { transform: scale(1.15) rotate(-8deg); }
+
+.project-body { padding: 26px 26px 0; flex: 1; }
+.project-body h4 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.2rem;
+  letter-spacing: -.4px;
+  margin-bottom: 10px;
+}
+.project-body p { color: var(--muted); font-size: .88rem; line-height: 1.7; }
+
+.project-tag {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 20px 26px 26px;
+}
+.project-tag span {
+  background: var(--primary-pale);
+  color: var(--primary);
+  padding: 5px 12px;
+  border-radius: 40px;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .5px;
+}
+
+/* ── ACHIEVEMENTS ── */
+#achievements { background: var(--cream); }
+
+.achievement-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.achi-item {
+  background: white;
+  padding: 28px;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border: 1px solid rgba(200,69,26,.09);
+  box-shadow: var(--shadow);
+  transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s;
+}
+.achi-item:hover { transform: translateY(-5px); box-shadow: var(--hover-shadow); }
+
+.achi-icon {
+  width: 52px; height: 52px;
+  border-radius: 16px;
+  background: var(--primary-pale);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+  transition: transform .3s;
+}
+.achi-item:hover .achi-icon { transform: rotate(-8deg) scale(1.08); }
+
+.achi-item p { font-weight: 700; font-size: .97rem; margin-bottom: 4px; }
+.achi-item small { color: var(--muted); font-size: .82rem; }
+
+/* ── HOBBIES ── */
+#hobbies {
+  background: white;
+}
+
+.hobbies-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.hobby-card {
+  border-radius: var(--radius);
+  padding: 32px 22px;
+  text-align: center;
+  border: 1px solid rgba(200,69,26,.09);
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, background .3s;
+  cursor: default;
+}
+.hobby-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--hover-shadow);
+  background: white;
+}
+
+.hobby-icon {
+  font-size: 2.2rem;
+  margin-bottom: 14px;
+  display: block;
+  transition: transform .3s;
+}
+.hobby-card:hover .hobby-icon { transform: scale(1.15) rotate(-5deg); }
+
+.hobby-card h4 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.08rem;
+  letter-spacing: -.3px;
+  margin-bottom: 7px;
+}
+.hobby-card p { color: var(--muted); font-size: .82rem; line-height: 1.65; }
+
+/* ── EXTRACURRICULAR ── */
+#extracurricular { background: var(--cream); }
+
+.extra-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.extra-card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 32px;
+  border: 1px solid rgba(200,69,26,.09);
+  box-shadow: var(--shadow);
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  transition: transform .32s cubic-bezier(.2,.8,.2,1), box-shadow .32s;
+}
+.extra-card:hover { transform: translateY(-6px); box-shadow: var(--hover-shadow); }
+
+.extra-icon {
+  width: 46px; height: 46px;
+  border-radius: 14px;
+  background: var(--primary-pale);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+  transition: transform .3s;
+}
+.extra-card:hover .extra-icon { transform: rotate(-8deg) scale(1.08); }
+
+.extra-card h4 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.08rem;
+  letter-spacing: -.3px;
+  margin-bottom: 6px;
+}
+.extra-card p { color: var(--muted); font-size: .85rem; line-height: 1.7; }
+.extra-tag {
+  display: inline-block;
+  margin-top: 10px;
+  background: var(--primary-pale);
+  color: var(--primary);
+  padding: 4px 12px;
+  border-radius: 40px;
+  font-size: .72rem;
+  font-weight: 700;
+}
+
+/* ── CONTACT ── */
+#contact {
+  background: var(--cream);
+  color: var(--text);
+  border-radius: 0;
+  margin-top: 0;
+}
+
+#contact .section-label { color: var(--primary); }
+#contact .section-label::before { background: var(--primary); }
+#contact .section-title { color: var(--text); }
+#contact .section-sub { color: var(--muted); }
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 32px;
+}
+
+.contact-box {
+  background: white;
+  border: 1px solid rgba(200,69,26,.1);
+  border-radius: var(--radius);
+  padding: 36px;
+  box-shadow: var(--shadow);
+}
+
+.contact-item { margin-bottom: 28px; }
+.contact-item label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: .74rem;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.contact-item label i { color: var(--primary); }
+.contact-item p { font-weight: 600; font-size: .97rem; color: var(--text); }
+
+.social-links {
+  display: flex;
+  gap: 12px;
+  margin-top: 32px;
+}
+.social-link {
+  width: 42px; height: 42px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(200,69,26,.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  text-decoration: none;
+  font-size: .95rem;
+  transition: all .25s;
+}
+.social-link:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(200,69,26,.25);
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  background: var(--bg);
+  border: 1.5px solid rgba(200,69,26,.12);
+  outline: none;
+  padding: 15px 18px;
+  border-radius: 18px;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: .95rem;
+  transition: border-color .25s, background .25s;
+}
+.contact-form input::placeholder,
+.contact-form textarea::placeholder { color: var(--muted); opacity: .6; }
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: var(--primary);
+  background: white;
+}
+
+.contact-form button {
+  background: var(--primary);
+  border: none;
+  padding: 16px;
+  border-radius: 50px;
+  color: white;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  font-size: .97rem;
+  cursor: pointer;
+  transition: all .28s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+.contact-form button:hover {
+  background: var(--primary-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(200,69,26,.3);
+}
+
+/* ── FOOTER ── */
+.footer {
+  margin-top: 60px;
+  padding: 28px 0 0;
+  border-top: 1px solid rgba(200,69,26,.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.footer-copy { color: var(--muted); font-size: .85rem; }
+.footer-made { color: #bbb3ab; font-size: .82rem; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1050px) {
+  nav { padding: 0 30px; }
+  #home { grid-template-columns: 1fr; text-align: center; padding: 130px 36px 80px; gap: 50px; }
+  .hero-side-text { display: none; }
+  .hero-text { max-width: 100%; }
+  .hero-divider { margin-left: auto; margin-right: auto; }
+  .hero-bio { max-width: 540px; margin-left: auto; margin-right: auto; }
+  .hero-buttons { justify-content: center; }
+  section { padding: 80px 36px; }
+  .about-grid, .contact-grid { grid-template-columns: 1fr; }
+  .skills-grid, .project-grid, .extra-grid, .hobbies-grid { grid-template-columns: 1fr 1fr; }
+  .achievement-list { grid-template-columns: 1fr; }
+  .badge-cgpa { left: -10px; }
+  .badge-sem { right: -10px; }
+  .footer { margin-left: -36px; margin-right: -36px; padding-left: 36px; padding-right: 36px; }
+}
+
+@media (max-width: 640px) {
+  .nav-links { display: none; }
+  .hero-text h1 { font-size: 3.6rem; }
+  .section-title { font-size: 2.4rem; }
+  .skills-grid, .project-grid, .extra-grid, .hobbies-grid { grid-template-columns: 1fr; }
+  .info-grid { grid-template-columns: 1fr; }
+  .hero-visual { width: 300px; height: 380px; }
+  .hero-img-main img { width: 95%; }
+  .footer { flex-direction: column; text-align: center; margin-left: -36px; margin-right: -36px; padding-left: 36px; padding-right: 36px; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#home" class="logo">An<em>ika</em></a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#hobbies">Hobbies</a>
+    <a href="mailto:anika.nehrin@iiuc.edu.bd" class="btn-hire"><i class="fas fa-star"></i> Hire Me</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+
+  <!-- LEFT: vertical DEVELOPER text -->
+  <div class="hero-side-text">
+    <span>DEVELOPER</span>
+  </div>
+
+  <div class="hero-text">
+    <div class="greeting">
+      <span class="dot"></span>
+      CSE Student &amp; Frontend Creator
+    </div>
+
+    <h1>
+      <span class="name-first">Anika</span>
+      <span class="name-last">Nehrin</span>
+    </h1>
+
+    <p class="hero-tagline">Front-End Developer · Problem Solver · IIUC</p>
+
+    <div class="hero-divider"></div>
+
+    <p class="hero-bio">
+      Creative front-end enthusiast blending design thinking with clean code.
+      Currently in 5th semester at International Islamic University Chittagong —
+      building modern, accessible experiences that are as beautiful as they are functional.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#" class="btn-primary">
+        <i class="fas fa-download"></i> Download CV
+      </a>
+      <a href="#contact" class="btn-outline">
+        <i class="fas fa-comment-dots"></i> Let's Talk
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <!-- Wave/background overlay image (place overlay.jpeg in same folder) -->
+    <div class="hero-overlay-bg">
+      <img src="overlay.jpeg" alt="" onerror="this.style.display='none'">
+    </div>
+    <!-- Main person PNG (transparent background) -->
+    <div class="hero-img-main">
+      <img src="anika.png" alt="Anika Nehrin">
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label reveal">Personal</div>
+  <h2 class="section-title reveal">About <em>Me</em></h2>
+  <p class="section-sub reveal">Driven by curiosity & creativity — building digital experiences where design meets functionality.</p>
+
+  <div class="about-grid stagger">
+    <div class="card">
+      <div class="card-icon"><i class="fas fa-user"></i></div>
+      <h3>Personal Info</h3>
+      <div class="info-grid">
+        <div class="info-item">
+          <label>Full Name</label>
+          <p>Anika Nehrin</p>
+        </div>
+        <div class="info-item">
+          <label>Department</label>
+          <p>CSE, IIUC</p>
+        </div>
+        <div class="info-item">
+          <label>Semester</label>
+          <p>5th Semester</p>
+        </div>
+        <div class="info-item">
+          <label>CGPA</label>
+          <p>3.85 / 4.00</p>
+        </div>
+        <div class="info-item">
+          <label>Location</label>
+          <p>Chattogram, BD</p>
+        </div>
+        <div class="info-item">
+          <label>Status</label>
+          <p>Open to Work ✦</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-icon"><i class="fas fa-bullseye"></i></div>
+      <h3>Career Goal</h3>
+      <p style="line-height:1.9; color:var(--muted); font-size:.97rem;">
+        To become a full-stack software engineer who creates impactful and accessible digital products —
+        continuously learning, contributing to open source, and helping build a more human-centered web.
+      </p>
+      <div style="margin-top:24px; display:flex; gap:10px; flex-wrap:wrap;">
+        <span style="background:var(--primary-pale);color:var(--primary);padding:6px 14px;border-radius:40px;font-size:.76rem;font-weight:700;">Full-Stack</span>
+        <span style="background:var(--primary-pale);color:var(--primary);padding:6px 14px;border-radius:40px;font-size:.76rem;font-weight:700;">UI/UX</span>
+        <span style="background:var(--primary-pale);color:var(--primary);padding:6px 14px;border-radius:40px;font-size:.76rem;font-weight:700;">Open Source</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label reveal">Academic</div>
+  <h2 class="section-title reveal"><em>Education</em></h2>
+  <p class="section-sub reveal">Academic milestones & growth journey.</p>
+
+  <div class="edu-timeline stagger">
+
+    <div class="edu-card">
+      <div class="edu-year-badge">2020<span>SSC</span></div>
+      <div>
+        <h3>SSC Examination</h3>
+        <p>GPA 5.00 · Science Group · Gold Standard</p>
+      </div>
+    </div>
+
+    <div class="edu-card">
+      <div class="edu-year-badge">2022<span>HSC</span></div>
+      <div>
+        <h3>HSC Examination</h3>
+        <p>GPA 5.00 with board distinction · Science Group</p>
+      </div>
+    </div>
+
+    <div class="edu-card">
+      <div class="edu-year-badge">Now<span>BSc</span></div>
+      <div>
+        <h3>BSc in Computer Science & Engineering</h3>
+        <p>International Islamic University Chittagong — CGPA 3.85/4.00 · Active in programming clubs, UI design & web development.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label reveal">Technical</div>
+  <h2 class="section-title reveal">Skills &amp; <em>Tools</em></h2>
+  <p class="section-sub reveal">Technologies I use to craft clean, functional, and beautiful products.</p>
+
+  <div class="skills-grid stagger">
+    <div class="skill-card">
+      <div class="skill-card-icon"><i class="fab fa-html5"></i></div>
+      <h3>Frontend Dev</h3>
+      <p>HTML5, CSS3, JavaScript, Tailwind, responsive layouts & smooth animations.</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon"><i class="fas fa-code"></i></div>
+      <h3>Programming</h3>
+      <p>C, C++, OOP, Data Structures & Algorithms, logical problem solving.</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon"><i class="fas fa-database"></i></div>
+      <h3>Database</h3>
+      <p>Oracle SQL, MySQL, queries, ER diagrams & normalization.</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon"><i class="fas fa-file-excel"></i></div>
+      <h3>Excel & Office</h3>
+      <p>Excel, PowerPoint, data presentation & professional documentation.</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon"><i class="fas fa-palette"></i></div>
+      <h3>UI / UX Design</h3>
+      <p>Modern interfaces, visual hierarchy, color balance & interactive prototyping.</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon"><i class="fas fa-server"></i></div>
+      <h3>Backend Basics</h3>
+      <p>PHP fundamentals, REST APIs, authentication & server-side concepts.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label reveal">Work</div>
+  <h2 class="section-title reveal">Featured <em>Projects</em></h2>
+  <p class="section-sub reveal">Projects showcasing creativity, problem-solving & practical development skills.</p>
+
+  <div class="project-grid stagger">
+
+    <div class="project-card">
+      <div class="project-img"><i class="fas fa-cloud-moon"></i></div>
+      <div class="project-body">
+        <h4>WeatherWise App</h4>
+        <p>Real-time weather dashboard with live API integration and dynamic animated UI.</p>
+      </div>
+      <div class="project-tag">
+        <span>JavaScript</span><span>API</span><span>CSS3</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-img"><i class="fas fa-tasks"></i></div>
+      <div class="project-body">
+        <h4>EduTask Manager</h4>
+        <p>Student productivity tool to manage assignments, deadlines & study schedules.</p>
+      </div>
+      <div class="project-tag">
+        <span>React</span><span>LocalStorage</span><span>UI</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-img"><i class="fas fa-leaf"></i></div>
+      <div class="project-body">
+        <h4>EcoBloom Landing</h4>
+        <p>Aesthetic sustainable brand landing page with smooth scroll interactions.</p>
+      </div>
+      <div class="project-tag">
+        <span>Responsive</span><span>Animation</span><span>HTML/CSS</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-label reveal">Recognition</div>
+  <h2 class="section-title reveal">Milestones <em>🏆</em></h2>
+  <p class="section-sub reveal">Leadership, hackathons & achievements beyond the classroom.</p>
+
+  <div class="achievement-list stagger">
+    <div class="achi-item">
+      <div class="achi-icon"><i class="fas fa-trophy"></i></div>
+      <div>
+        <p>Best UI Design Award</p>
+        <small>IIUC Hackathon 2024</small>
+      </div>
+    </div>
+    <div class="achi-item">
+      <div class="achi-icon"><i class="fas fa-users"></i></div>
+      <div>
+        <p>Vice President, CSE Club</p>
+        <small>Organized multiple tech workshops</small>
+      </div>
+    </div>
+    <div class="achi-item">
+      <div class="achi-icon"><i class="fas fa-laptop-code"></i></div>
+      <div>
+        <p>Code For Good Finalist</p>
+        <small>Top 10 social impact challenge</small>
+      </div>
+    </div>
+    <div class="achi-item">
+      <div class="achi-icon"><i class="fas fa-chart-line"></i></div>
+      <div>
+        <p>Merit Scholarship Holder</p>
+        <small>4 consecutive semesters</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOBBIES -->
+<section id="hobbies">
+  <div class="section-label reveal">Interests</div>
+  <h2 class="section-title reveal">Hobbies &amp; <em>Passions</em></h2>
+  <p class="section-sub reveal">Beyond the screen — the things that inspire and recharge me.</p>
+
+  <div class="hobbies-grid stagger">
+    <div class="hobby-card">
+      <span class="hobby-icon">📖</span>
+      <h4>Reading</h4>
+      <p>Tech blogs, science fiction & self-development books.</p>
+    </div>
+    <div class="hobby-card">
+      <span class="hobby-icon">🎨</span>
+      <h4>Digital Art</h4>
+      <p>Creating illustrations, mood boards & creative visuals.</p>
+    </div>
+    <div class="hobby-card">
+      <span class="hobby-icon">♟️</span>
+      <h4>Chess</h4>
+      <p>Strategy & logical thinking — love a good challenge.</p>
+    </div>
+    <div class="hobby-card">
+      <span class="hobby-icon">🎵</span>
+      <h4>Music</h4>
+      <p>Lo-fi playlists while coding; a bit of everything else.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXTRACURRICULAR -->
+<section id="extracurricular">
+  <div class="section-label reveal">Beyond Class</div>
+  <h2 class="section-title reveal">Extra<em>curricular</em></h2>
+  <p class="section-sub reveal">Activities that have shaped my leadership, collaboration & creativity.</p>
+
+  <div class="extra-grid stagger">
+
+    <div class="extra-card">
+      <div class="extra-icon"><i class="fas fa-users-cog"></i></div>
+      <div>
+        <h4>CSE Club — VP</h4>
+        <p>Led tech workshops, inter-department coding contests & onboarding for 200+ members.</p>
+        <span class="extra-tag">Leadership</span>
+      </div>
+    </div>
+
+    <div class="extra-card">
+      <div class="extra-icon"><i class="fas fa-rocket"></i></div>
+      <div>
+        <h4>Hackathon Organizer</h4>
+        <p>Co-organized IIUC InnovateFest 2024 — managing teams, logistics & judging criteria.</p>
+        <span class="extra-tag">Event Management</span>
+      </div>
+    </div>
+
+    <div class="extra-card">
+      <div class="extra-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+      <div>
+        <h4>Peer Tutoring</h4>
+        <p>Mentored junior students in C++, web basics & database design each semester.</p>
+        <span class="extra-tag">Mentorship</span>
+      </div>
+    </div>
+
+    <div class="extra-card">
+      <div class="extra-icon"><i class="fas fa-globe"></i></div>
+      <div>
+        <h4>Debate Club</h4>
+        <p>Active participant in inter-university debates; sharpened communication & critical thinking.</p>
+        <span class="extra-tag">Communication</span>
+      </div>
+    </div>
+
+    <div class="extra-card">
+      <div class="extra-icon"><i class="fas fa-hand-holding-heart"></i></div>
+      <div>
+        <h4>Volunteer — TechForGood</h4>
+        <p>Taught digital literacy to underprivileged youth through local NGO partnership.</p>
+        <span class="extra-tag">Social Impact</span>
+      </div>
+    </div>
+
+    <div class="extra-card">
+      <div class="extra-icon"><i class="fas fa-pen-nib"></i></div>
+      <div>
+        <h4>Campus Newsletter</h4>
+        <p>Tech editor for the university digital magazine — covered AI, startups & student projects.</p>
+        <span class="extra-tag">Writing</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label reveal">Let's Connect</div>
+  <h2 class="section-title reveal">Get In <em>Touch</em></h2>
+  <p class="section-sub reveal">Whether it's collaboration, an opportunity, or just a hello — feel free to reach out.</p>
+
+  <div class="contact-grid stagger">
+
+    <div class="contact-box">
+      <div class="contact-item">
+        <label><i class="fas fa-envelope"></i> Email</label>
+        <p>anika.nehrin@iiuc.edu.bd</p>
+      </div>
+      <div class="contact-item">
+        <label><i class="fas fa-map-marker-alt"></i> Location</label>
+        <p>Chattogram, Bangladesh</p>
+      </div>
+      <div class="contact-item">
+        <label><i class="fab fa-github"></i> GitHub</label>
+        <p>github.com/anika-dev</p>
+      </div>
+      <div class="contact-item">
+        <label><i class="fab fa-linkedin"></i> LinkedIn</label>
+        <p>/in/anika-nehrin</p>
+      </div>
+      <div class="social-links">
+        <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+        <a href="mailto:anika.nehrin@iiuc.edu.bd" class="social-link"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+
+    <div class="contact-box">
+      <form class="contact-form" onsubmit="return false;">
+        <input type="text" placeholder="Your Name">
+        <input type="email" placeholder="Email Address">
+        <textarea rows="5" placeholder="Write your message..."></textarea>
+        <button type="button">
+          <i class="fas fa-paper-plane"></i> Send Message
+        </button>
+      </form>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <div class="footer-copy">© 2026 Anika Nehrin · All rights reserved</div>
+    <div class="footer-made">Made with love <i class="fas fa-heart"></i></div>
+  </div>
+
+</section>
+
+<script>
+// SCROLL REVEAL
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('show');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal, .reveal-left, .stagger').forEach(el => {
+  revealObserver.observe(el);
+});
+
+// NAVBAR SCROLL
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+});
+</script>
+
+</body>
+</html>
